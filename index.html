@@ -1,0 +1,596 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nuestro Adviento</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#2a0a14">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Caveat:wght@600&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --vino: #2a0a14;
+    --vino-2: #4a0f20;
+    --rojo: #b3202f;
+    --rojo-2: #d8343f;
+    --verde: #1f5b43;
+    --oro: #e2bd6a;
+    --oro-2: #f4d999;
+    --crema: #fbf5ea;
+    --crema-2: #f1e6d2;
+    --tinta: #3a1a20;
+    --tinta-suave: #7a5a5f;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; }
+  body {
+    min-height: 100vh;
+    min-height: 100dvh;
+    background: radial-gradient(120% 80% at 50% 0%, #5a1426 0%, var(--vino) 55%, #16050b 100%) fixed;
+    background-color: var(--vino);
+    color: var(--crema);
+    font-family: "DM Sans", system-ui, sans-serif;
+    overflow-x: hidden;
+  }
+  body.sin-scroll { overflow: hidden; }
+
+  #nieve { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+
+  .pagina {
+    position: relative; z-index: 1;
+    max-width: 560px; margin: 0 auto;
+    padding: max(28px, env(safe-area-inset-top)) 16px max(40px, env(safe-area-inset-bottom));
+  }
+
+  /* ---------- Encabezado ---------- */
+  header { text-align: center; margin-bottom: 26px; }
+  .para {
+    font-family: "Caveat", cursive; font-size: 26px; color: var(--oro-2);
+    margin: 0 0 2px; transform: rotate(-3deg);
+  }
+  h1 {
+    font-family: "Fraunces", serif; font-weight: 700; font-size: clamp(38px, 11vw, 54px);
+    line-height: 1; margin: 0; letter-spacing: -0.02em;
+  }
+  h1 em { font-style: italic; font-weight: 500; color: var(--oro); }
+  .sub { margin: 12px auto 0; max-width: 34ch; color: #ead7cf; font-size: 15px; line-height: 1.5; }
+  .cuenta {
+    display: inline-block; margin-top: 18px; line-height: 1.4;
+    padding: 8px 16px; border-radius: 999px;
+    background: rgba(255,255,255,.08); border: 1px solid rgba(226,189,106,.35);
+    font-size: 14px; color: var(--oro-2);
+  }
+  .cuenta b { font-size: 18px; color: #fff; }
+
+  /* ---------- Rejilla de puertas ---------- */
+  .rejilla {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    grid-auto-flow: dense; gap: 10px;
+    padding: 14px; border-radius: 22px;
+    background: linear-gradient(160deg, rgba(255,255,255,.07), rgba(255,255,255,.02));
+    border: 1px solid rgba(226,189,106,.25);
+    box-shadow: 0 30px 60px -30px rgba(0,0,0,.7), inset 0 1px 0 rgba(255,255,255,.08);
+  }
+  .puerta, .adorno {
+    position: relative; aspect-ratio: 1; border: 0; padding: 0;
+    border-radius: 12px; background: #1a0509; cursor: pointer;
+    perspective: 700px; font: inherit; color: inherit;
+  }
+  .puerta.grande, .adorno.grande { grid-column: span 2; grid-row: span 2; }
+
+  .hueco {
+    position: absolute; inset: 0; border-radius: 12px; overflow: hidden;
+    background: #12040a; box-shadow: inset 0 3px 10px rgba(0,0,0,.8);
+  }
+  .hueco img { width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .4s .25s; }
+  .puerta.abierta .hueco img { opacity: 1; }
+
+  .hoja {
+    position: absolute; inset: 0; border-radius: 12px;
+    transform-origin: left center;
+    transition: transform .75s cubic-bezier(.3,.9,.3,1.05);
+    -webkit-backface-visibility: hidden; backface-visibility: hidden;
+    display: grid; place-items: center;
+    background:
+      radial-gradient(circle at 30% 20%, rgba(255,255,255,.7), transparent 55%),
+      linear-gradient(150deg, var(--crema), var(--crema-2));
+    color: var(--rojo);
+    box-shadow: 0 2px 0 rgba(0,0,0,.25), inset 0 0 0 1px rgba(122,40,40,.15);
+    will-change: transform;
+  }
+  .hoja::before {
+    content: ""; position: absolute; inset: 5px; border-radius: 8px;
+    border: 1.5px dashed rgba(179,32,47,.28);
+  }
+  .hoja::after { /* tirador */
+    content: ""; position: absolute; right: 7px; top: 50%; width: 5px; height: 5px;
+    margin-top: -2.5px; border-radius: 50%; background: var(--oro);
+    box-shadow: 0 1px 1px rgba(0,0,0,.3);
+  }
+  .num {
+    font-family: "Fraunces", serif; font-weight: 700; font-size: clamp(24px, 7vw, 32px);
+    line-height: 1; position: relative;
+  }
+  .grande .num { font-size: clamp(48px, 15vw, 68px); }
+  .grande .hoja { background:
+      radial-gradient(circle at 30% 20%, rgba(255,255,255,.25), transparent 55%),
+      linear-gradient(150deg, var(--rojo-2), #8e1724); color: var(--crema); }
+  .grande .hoja::before { border-color: rgba(244,217,153,.55); }
+  .etiqueta-24 {
+    position: absolute; bottom: 14%; left: 0; right: 0; text-align: center;
+    font-family: "Caveat", cursive; font-size: clamp(17px, 5vw, 22px); color: var(--oro-2);
+  }
+  .candado {
+    position: absolute; bottom: 7px; left: 50%; transform: translateX(-50%);
+    width: 12px; height: 12px; opacity: .35; color: var(--tinta);
+  }
+  .grande .candado { color: var(--crema); width: 16px; height: 16px; bottom: 10px; opacity: .5; }
+
+  .puerta.disponible .hoja { box-shadow: 0 0 0 2px var(--oro), 0 0 18px rgba(226,189,106,.55); }
+  .puerta.disponible .candado { display: none; }
+  .puerta.hoy .hoja { animation: latido 1.8s ease-in-out infinite; }
+  @keyframes latido {
+    0%,100% { box-shadow: 0 0 0 2px var(--oro), 0 0 12px rgba(226,189,106,.4); }
+    50% { box-shadow: 0 0 0 3px var(--oro-2), 0 0 26px rgba(244,217,153,.85); }
+  }
+  .puerta.abierta .hoja { transform: rotateY(-108deg); animation: none; }
+  .puerta.bloqueada:active .hoja { transform: scale(.97); }
+  .puerta.sacudir .hoja { animation: sacudir .45s ease; }
+  @keyframes sacudir {
+    0%,100% { transform: translateX(0); }
+    20% { transform: translateX(-5px) rotate(-2deg); }
+    40% { transform: translateX(5px) rotate(2deg); }
+    60% { transform: translateX(-3px); }
+    80% { transform: translateX(3px); }
+  }
+  .adorno {
+    cursor: default; display: grid; place-items: center; background: transparent;
+    color: var(--oro); opacity: .9;
+  }
+  .adorno svg { width: 60%; height: 60%; filter: drop-shadow(0 0 10px rgba(226,189,106,.5)); }
+
+  .leyenda {
+    display: flex; justify-content: center; gap: 16px; flex-wrap: wrap;
+    margin: 18px 0 0; font-size: 12.5px; color: #d9c2bb;
+  }
+  .leyenda span { display: inline-flex; align-items: center; gap: 6px; }
+  .punto { width: 10px; height: 10px; border-radius: 3px; background: var(--crema); }
+  .punto.d { box-shadow: 0 0 0 2px var(--oro); }
+  .punto.a { background: #12040a; border: 1px solid #5a3a40; }
+
+  footer { text-align: center; margin-top: 30px; font-family: "Caveat", cursive; font-size: 22px; color: var(--oro-2); }
+
+  /* ---------- Aviso ---------- */
+  .aviso {
+    position: fixed; left: 50%; bottom: max(24px, env(safe-area-inset-bottom));
+    transform: translate(-50%, 30px); opacity: 0; z-index: 40;
+    background: var(--crema); color: var(--tinta); padding: 12px 18px; border-radius: 14px;
+    font-size: 14.5px; box-shadow: 0 12px 30px rgba(0,0,0,.4);
+    transition: transform .35s ease, opacity .35s ease; pointer-events: none;
+    width: max-content; max-width: calc(100vw - 32px); text-align: center;
+  }
+  .aviso.ver { transform: translate(-50%, 0); opacity: 1; }
+  .modo-revision {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 50; text-align: center;
+    background: var(--oro); color: var(--vino); font-size: 12.5px; font-weight: 700; padding: 6px;
+  }
+
+  /* ---------- Ventana del día ---------- */
+  .fondo {
+    position: fixed; inset: 0; z-index: 30; background: rgba(15,3,7,.72);
+    -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+    display: flex; align-items: flex-end; justify-content: center;
+    opacity: 0; pointer-events: none; transition: opacity .3s ease;
+  }
+  .fondo.ver { opacity: 1; pointer-events: auto; }
+  .tarjeta {
+    position: relative; width: 100%; max-width: 520px; max-height: 92vh; max-height: 92dvh;
+    overflow-y: auto; -webkit-overflow-scrolling: touch;
+    background:
+      radial-gradient(circle at 100% 0%, rgba(226,189,106,.18), transparent 40%),
+      var(--crema);
+    color: var(--tinta); border-radius: 26px 26px 0 0;
+    padding: 22px 22px max(28px, env(safe-area-inset-bottom));
+    transform: translateY(100%); transition: transform .45s cubic-bezier(.2,.9,.25,1);
+  }
+  .fondo.ver .tarjeta { transform: translateY(0); }
+  @media (min-width: 620px) {
+    .fondo { align-items: center; }
+    .tarjeta { border-radius: 26px; transform: translateY(30px) scale(.96); opacity: 0;
+      transition: transform .45s cubic-bezier(.2,.9,.25,1), opacity .3s ease; }
+    .fondo.ver .tarjeta { transform: none; opacity: 1; }
+  }
+  .cerrar {
+    position: absolute; top: 14px; right: 14px; width: 38px; height: 38px; border-radius: 50%;
+    border: 0; background: rgba(58,26,32,.08); color: var(--tinta); font-size: 22px; line-height: 1;
+    cursor: pointer; display: grid; place-items: center; z-index: 2;
+  }
+  .t-cabeza { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; padding-right: 44px; }
+  .t-fecha { font-family: "Fraunces", serif; font-weight: 700; font-size: 15px; color: var(--rojo); }
+  .chip {
+    display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; border-radius: 999px;
+    font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase;
+    background: rgba(179,32,47,.1); color: var(--rojo);
+  }
+  .chip svg { width: 14px; height: 14px; }
+  .chip.tipo-regalo { background: rgba(31,91,67,.12); color: var(--verde); }
+  .chip.tipo-cancion { background: rgba(226,189,106,.25); color: #8a6420; }
+
+  .polaroid {
+    background: #fff; padding: 10px 10px 34px; border-radius: 6px;
+    box-shadow: 0 10px 24px rgba(58,26,32,.18); transform: rotate(-2deg);
+    margin: 4px auto 22px; max-width: 300px; position: relative;
+  }
+  .polaroid img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 3px; background: #fff; }
+  .polaroid .cinta {
+    position: absolute; top: -10px; left: 50%; width: 90px; height: 24px; margin-left: -45px;
+    background: rgba(216,52,63,.55); transform: rotate(3deg);
+  }
+  .polaroid .pie { position: absolute; bottom: 6px; left: 0; right: 0; text-align: center; font-family: "Caveat", cursive; font-size: 20px; color: var(--tinta-suave); }
+
+  .tarjeta h2 { font-family: "Fraunces", serif; font-weight: 700; font-size: 27px; line-height: 1.15; margin: 0 0 12px; letter-spacing: -0.01em; }
+  .tarjeta p { font-size: 16.5px; line-height: 1.6; margin: 0 0 12px; }
+  .tarjeta.es-carta p { font-family: "Fraunces", serif; font-size: 17px; }
+  .tarjeta ul { padding: 0; margin: 4px 0 0; list-style: none; }
+  .tarjeta li { position: relative; padding: 0 0 12px 28px; font-size: 16.5px; line-height: 1.5; }
+  .tarjeta li::before { content: "♥"; position: absolute; left: 4px; top: 0; color: var(--rojo); }
+  .firma { font-family: "Caveat", cursive; font-size: 24px; color: var(--rojo); margin-top: 6px; }
+
+  .cupon {
+    position: relative; margin: 6px 0 4px; padding: 20px 18px 18px; border-radius: 14px;
+    background: linear-gradient(135deg, #fff, #fff7ea);
+    border: 2px dashed var(--rojo); text-align: center;
+  }
+  .cupon::before, .cupon::after {
+    content: ""; position: absolute; top: 50%; width: 22px; height: 22px; margin-top: -11px;
+    border-radius: 50%; background: var(--crema); border: 2px dashed var(--rojo);
+  }
+  .cupon::before { left: -13px; clip-path: inset(0 0 0 50%); }
+  .cupon::after { right: -13px; clip-path: inset(0 50% 0 0); }
+  .cupon .vale { font-family: "Caveat", cursive; font-size: 22px; color: var(--rojo); margin-bottom: 4px; }
+  .cupon h2 { margin-bottom: 8px; }
+  .cupon .nota { font-size: 13.5px; color: var(--tinta-suave); margin: 10px 0 0; }
+
+  .caja-regalo { display: grid; place-items: center; margin: 4px 0 14px; }
+  .caja-regalo svg { width: 92px; height: 92px; animation: brinco 1.4s ease-in-out infinite; }
+  @keyframes brinco { 0%,100% { transform: translateY(0) rotate(0); } 30% { transform: translateY(-8px) rotate(-4deg); } 60% { transform: translateY(0) rotate(3deg); } }
+
+  .boton {
+    display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%;
+    margin-top: 10px; padding: 15px 18px; border-radius: 14px; border: 0;
+    background: var(--rojo); color: #fff; font: 700 16px "DM Sans", sans-serif; text-decoration: none;
+    box-shadow: 0 8px 18px -8px rgba(179,32,47,.8);
+  }
+  .boton svg { width: 20px; height: 20px; }
+  .tema { display: flex; align-items: center; gap: 12px; padding: 14px; border-radius: 14px; background: #fff; margin: 4px 0 12px; box-shadow: 0 4px 14px rgba(58,26,32,.08); }
+  .disco { width: 52px; height: 52px; flex: none; border-radius: 50%; background: radial-gradient(circle, var(--oro) 0 18%, #2a1418 19% 100%); animation: girar 4s linear infinite; }
+  @keyframes girar { to { transform: rotate(360deg); } }
+  .tema b { display: block; font-size: 17px; }
+  .tema span { font-size: 14px; color: var(--tinta-suave); }
+  video { width: 100%; border-radius: 14px; margin: 6px 0 12px; background: #000; }
+
+  .revision-todo .pagina { padding-top: 56px; }
+  .revision-todo .tarjeta {
+    transform: none; opacity: 1; max-height: none; overflow: visible;
+    border-radius: 22px; margin: 0 0 22px; transition: none;
+    box-shadow: 0 20px 40px -24px rgba(0,0,0,.8);
+  }
+  .nota-revision { background: #fff3cd; border: 1px dashed #c9a227; border-radius: 10px; padding: 10px 12px; font-size: 14px !important; color: #6b5310; }
+
+  #confeti { position: fixed; inset: 0; pointer-events: none; z-index: 35; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hoja, .tarjeta, .fondo { transition-duration: .01s !important; }
+    .puerta.hoy .hoja, .caja-regalo svg, .disco { animation: none !important; }
+  }
+</style>
+</head>
+<body>
+<canvas id="nieve" aria-hidden="true"></canvas>
+<canvas id="confeti" aria-hidden="true"></canvas>
+
+<main class="pagina">
+  <header>
+    <p class="para">para Jerson</p>
+    <h1>Nuestro <em>Adviento</em></h1>
+    <p class="sub">24 puertitas, una por día hasta Nochebuena. Cada mañana se abre una nueva… no hagas trampa.</p>
+    <div class="cuenta" id="cuenta"></div>
+  </header>
+
+  <section class="rejilla" id="rejilla" aria-label="Calendario de adviento"></section>
+
+  <div class="leyenda">
+    <span><i class="punto"></i>Todavía no</span>
+    <span><i class="punto d"></i>Ya puedes abrirla</span>
+    <span><i class="punto a"></i>Abierta</span>
+  </div>
+
+  <footer>con todo mi amor ♥</footer>
+</main>
+
+<div class="fondo" id="fondo" role="dialog" aria-modal="true" aria-labelledby="t-titulo">
+  <article class="tarjeta" id="tarjeta"></article>
+</div>
+<div class="aviso" id="aviso" role="status"></div>
+
+<script src="dias.js"></script>
+<script>
+(() => {
+  const ANIO = 2026;
+  const ORDEN = [7, 15, 1, 22, 10, 4, 18, 12, 24, 3, 20, 9, 14, 6, 23, 2, 17, 11, 5, 21, 13, 8, 19, 16];
+  const CLAVE = "adviento-jerson-abiertos";
+  const params = new URLSearchParams(location.search);
+  const REVISION = params.get("revisar") === "2412";
+
+  const ico = {
+    candado: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5Zm-3 8V7a3 3 0 0 1 6 0v3H9Z"/></svg>',
+    carta: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>',
+    mensaje: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.3 3 4.5 6.7 4.5c2.1 0 3.6 1.1 4.3 2.3l1 1.5 1-1.5c.7-1.2 2.2-2.3 4.3-2.3 3.7 0 5.8 3.8 4.3 7.2C19.5 16.4 12 21 12 21Z"/></svg>',
+    cupon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2v-2a2 2 0 0 0 0-4Z"/><path d="M13 6v2M13 11v2M13 16v2"/></svg>',
+    regalo: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v8h14v-8M12 8v12M12 8S10.5 3 8 3.5 7 8 12 8Zm0 0s1.5-5 4-4.5S17 8 12 8Z"/></svg>',
+    cancion: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 18.5A2.5 2.5 0 1 1 6.5 16c.53 0 1.03.17 1.5.43V5l12-2v12.5a2.5 2.5 0 1 1-2.5-2.5c.53 0 1.03.17 1.5.43V7.3L10 8.8v9.7Z"/></svg>',
+    play: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>',
+    estrella: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 21l1.6-7L2 9.2l7.1-.6Z"/></svg>'
+  };
+  const NOMBRE = { carta: "Carta", mensaje: "Para ti", cupon: "Cupón", regalo: "Regalo sorpresa", cancion: "Canción" };
+
+  // ---------- Fecha en Ecuador ----------
+  function hoyEcuador() {
+    const forzada = REVISION && params.get("fecha");
+    if (forzada && /^\d{4}-\d{2}-\d{2}$/.test(forzada)) return forzada;
+    return new Intl.DateTimeFormat("en-CA", { timeZone: "America/Guayaquil", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+  }
+  function estadoFecha() {
+    const [y, m, d] = hoyEcuador().split("-").map(Number);
+    let diaAbierto;           // último día que ya se puede abrir
+    if (y > ANIO || (y === ANIO && m === 12 && d >= 25)) diaAbierto = 24;
+    else if (y === ANIO && m === 12) diaAbierto = d;
+    else diaAbierto = 0;
+    return { y, m, d, diaAbierto, esDiciembre: y === ANIO && m === 12 };
+  }
+  let F = estadoFecha();
+  const puedeAbrir = (dia) => REVISION && !params.get("fecha") ? true : dia <= F.diaAbierto;
+
+  // ---------- Memoria (opcional) ----------
+  let abiertos = new Set();
+  try { abiertos = new Set(JSON.parse(localStorage.getItem(CLAVE) || "[]")); } catch (e) {}
+  if (REVISION) abiertos = new Set();
+  const guardar = () => { if (REVISION) return; try { localStorage.setItem(CLAVE, JSON.stringify([...abiertos])); } catch (e) {} };
+
+  // ---------- Cuenta regresiva ----------
+  function pintarCuenta() {
+    const el = document.getElementById("cuenta");
+    if (F.y < ANIO || (F.y === ANIO && F.m < 12)) {
+      el.innerHTML = "✨ La primera puertita se abre el <b>1 de diciembre</b>";
+    } else if (F.esDiciembre && F.d < 24) {
+      const faltan = 25 - F.d;
+      el.innerHTML = `Faltan <b>${faltan}</b> días para Navidad`;
+    } else if (F.esDiciembre && F.d === 24) {
+      el.innerHTML = "🎄 <b>Hoy es Nochebuena</b>";
+    } else {
+      el.innerHTML = "🎄 <b>¡Feliz Navidad, mi amor!</b>";
+    }
+  }
+
+  // ---------- Puertas ----------
+  const rejilla = document.getElementById("rejilla");
+  const datos = Object.fromEntries(window.DIAS.map(x => [x.dia, x]));
+
+  function pintarPuertas() {
+    rejilla.innerHTML = "";
+    ORDEN.forEach((dia, i) => {
+      if (i === 9) { // estrella decorativa para cuadrar la rejilla
+        const a = document.createElement("div");
+        a.className = "adorno"; a.setAttribute("aria-hidden", "true");
+        a.innerHTML = ico.estrella;
+        rejilla.appendChild(a);
+      }
+      const d = datos[dia];
+      const b = document.createElement("button");
+      b.className = "puerta" + (dia === 24 ? " grande" : "");
+      b.dataset.dia = dia;
+      b.innerHTML = `
+        <div class="hueco"><img src="${d.foto}" alt="" loading="lazy" decoding="async"></div>
+        <div class="hoja">
+          <span class="num">${dia}</span>
+          ${dia === 24 ? '<span class="etiqueta-24">Nochebuena</span>' : ""}
+          <span class="candado">${ico.candado}</span>
+        </div>`;
+      actualizarPuerta(b);
+      b.addEventListener("click", () => tocar(b));
+      rejilla.appendChild(b);
+    });
+  }
+  function actualizarPuerta(b) {
+    const dia = +b.dataset.dia;
+    const ok = puedeAbrir(dia);
+    b.classList.toggle("bloqueada", !ok);
+    b.classList.toggle("disponible", ok && !abiertos.has(dia));
+    b.classList.toggle("abierta", ok && abiertos.has(dia));
+    b.classList.toggle("hoy", ok && dia === F.diaAbierto && F.esDiciembre && !abiertos.has(dia));
+    b.setAttribute("aria-label", ok ? `Día ${dia}${abiertos.has(dia) ? ", abierta" : ", puedes abrirla"}` : `Día ${dia}, todavía no se puede abrir`);
+  }
+
+  const frasesEspera = [
+    "Aún no… paciencia, mi amor 🤍",
+    "¡Ey! Esa todavía no se abre 👀",
+    "Nada de trampas 😌",
+    "Esa puertita tiene candado hasta su día 🔒"
+  ];
+  function tocar(b) {
+    const dia = +b.dataset.dia;
+    if (!puedeAbrir(dia)) {
+      b.classList.remove("sacudir"); void b.offsetWidth; b.classList.add("sacudir");
+      const falta = F.diaAbierto === 0 && !F.esDiciembre && F.y <= ANIO
+        ? `Se abre el ${dia} de diciembre`
+        : (dia - F.diaAbierto === 1 ? "Se abre mañana" : `Faltan ${dia - F.diaAbierto} días para esta`);
+      avisar(`${frasesEspera[Math.floor(Math.random() * frasesEspera.length)]} · ${falta}`);
+      return;
+    }
+    const nueva = !abiertos.has(dia);
+    if (nueva) { abiertos.add(dia); guardar(); }
+    actualizarPuerta(b);
+    setTimeout(() => abrirTarjeta(dia, nueva), nueva ? 650 : 80);
+  }
+
+  // ---------- Tarjeta ----------
+  const fondo = document.getElementById("fondo");
+  const tarjeta = document.getElementById("tarjeta");
+  let ultimoFoco = null;
+
+  function contenidoTarjeta(dia) {
+    const d = datos[dia];
+    const parrafos = (d.texto || []).map(t => `<p>${t}</p>`).join("");
+    let cuerpo = "";
+
+    if (d.tipo === "cupon") {
+      cuerpo = `<div class="cupon"><div class="vale">vale por…</div><h2 id="t-titulo">${d.titulo.replace(/^Vale por /i, "")}</h2>${parrafos}${d.nota ? `<p class="nota">${d.nota}</p>` : ""}</div>`;
+    } else if (d.tipo === "regalo") {
+      cuerpo = `<div class="caja-regalo" style="color:var(--rojo)">${ico.regalo}</div><h2 id="t-titulo">${d.titulo}</h2>${parrafos}`;
+      if (d.video) cuerpo += `<video src="${d.video}" controls playsinline preload="metadata"></video>`;
+      else if (dia === 24 && REVISION) cuerpo += `<p class="nota-revision">Aquí irá el video (se arma el 23 de diciembre). Jerson no verá este aviso.</p>`;
+      if (dia === 24) cuerpo += `<p class="firma">Te amo ♥</p>`;
+    } else if (d.tipo === "cancion") {
+      cuerpo = `<h2 id="t-titulo">${d.titulo}</h2>
+        <div class="tema"><div class="disco"></div><div><b>${d.cancion}</b><span>${d.artista}</span></div></div>
+        ${parrafos}
+        <a class="boton" href="${d.enlace}" target="_blank" rel="noopener">${ico.play} Escuchar en YouTube</a>`;
+    } else if (d.lista) {
+      cuerpo = `<h2 id="t-titulo">${d.titulo}</h2>${parrafos}<ul>${d.lista.map(x => `<li>${x}</li>`).join("")}</ul>`;
+    } else {
+      cuerpo = `<h2 id="t-titulo">${d.titulo}</h2>${parrafos}${d.tipo === "carta" ? '<p class="firma">con amor ♥</p>' : ""}`;
+    }
+
+    return {
+      clase: "tarjeta" + (d.tipo === "carta" ? " es-carta" : ""),
+      html: `
+      <div class="t-cabeza">
+        <span class="t-fecha">${dia} de diciembre</span>
+        <span class="chip tipo-${d.tipo}">${ico[d.tipo]}${NOMBRE[d.tipo]}</span>
+      </div>
+      <div class="polaroid"><span class="cinta"></span><img src="${d.foto}" alt="Foto del día ${dia}" loading="lazy"><span class="pie">día ${dia}</span></div>
+      ${cuerpo}`
+    };
+  }
+
+  function abrirTarjeta(dia, nueva) {
+    const d = datos[dia];
+    const c = contenidoTarjeta(dia);
+    tarjeta.className = c.clase;
+    tarjeta.innerHTML = `<button class="cerrar" aria-label="Cerrar">×</button>` + c.html;
+    tarjeta.scrollTop = 0;
+    tarjeta.querySelector(".cerrar").addEventListener("click", cerrarTarjeta);
+    ultimoFoco = document.activeElement;
+    document.body.classList.add("sin-scroll");
+    fondo.classList.add("ver");
+    setTimeout(() => tarjeta.querySelector(".cerrar").focus({ preventScroll: true }), 50);
+    if (nueva && (d.tipo === "regalo" || dia === 1)) confeti(dia === 24 ? 160 : 90);
+  }
+  function cerrarTarjeta() {
+    fondo.classList.remove("ver");
+    document.body.classList.remove("sin-scroll");
+    const v = tarjeta.querySelector("video"); if (v) v.pause();
+    if (ultimoFoco) ultimoFoco.focus({ preventScroll: true });
+  }
+  fondo.addEventListener("click", e => { if (e.target === fondo) cerrarTarjeta(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && fondo.classList.contains("ver")) cerrarTarjeta(); });
+
+  // ---------- Aviso ----------
+  let tAviso;
+  function avisar(txt) {
+    const a = document.getElementById("aviso");
+    a.textContent = txt; a.classList.add("ver");
+    clearTimeout(tAviso); tAviso = setTimeout(() => a.classList.remove("ver"), 2400);
+  }
+
+  // ---------- Nieve ----------
+  const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  (function nieve() {
+    if (quieto) return;
+    const c = document.getElementById("nieve"), x = c.getContext("2d");
+    let W, H, copos = [];
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    function medir() {
+      W = innerWidth; H = innerHeight;
+      c.width = W * dpr; c.height = H * dpr; c.style.width = W + "px"; c.style.height = H + "px";
+      x.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const n = Math.round(Math.min(70, W / 8));
+      copos = Array.from({ length: n }, () => ({ x: Math.random() * W, y: Math.random() * H, r: Math.random() * 2.2 + .6, v: Math.random() * .5 + .25, o: Math.random() * Math.PI * 2, a: Math.random() * .5 + .35 }));
+    }
+    medir(); addEventListener("resize", medir);
+    (function paso() {
+      x.clearRect(0, 0, W, H);
+      for (const p of copos) {
+        p.y += p.v; p.o += .01; p.x += Math.sin(p.o) * .3;
+        if (p.y > H + 5) { p.y = -5; p.x = Math.random() * W; }
+        x.beginPath(); x.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        x.fillStyle = `rgba(255,250,240,${p.a})`; x.fill();
+      }
+      requestAnimationFrame(paso);
+    })();
+  })();
+
+  // ---------- Confeti de corazones ----------
+  function confeti(n) {
+    if (quieto) return;
+    const c = document.getElementById("confeti"), x = c.getContext("2d");
+    const dpr = Math.min(window.devicePixelRatio || 1, 2), W = innerWidth, H = innerHeight;
+    c.width = W * dpr; c.height = H * dpr; c.style.width = W + "px"; c.style.height = H + "px";
+    x.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const colores = ["#d8343f", "#e2bd6a", "#f4d999", "#ffffff", "#1f5b43", "#ff8fa3"];
+    const ps = Array.from({ length: n }, () => ({
+      x: W / 2 + (Math.random() - .5) * 60, y: H * .55,
+      vx: (Math.random() - .5) * 11, vy: -Math.random() * 13 - 6,
+      r: Math.random() * 6 + 5, g: .32, rot: Math.random() * 6, vr: (Math.random() - .5) * .2,
+      c: colores[Math.floor(Math.random() * colores.length)], corazon: Math.random() < .55
+    }));
+    const t0 = performance.now();
+    (function paso(t) {
+      x.clearRect(0, 0, W, H);
+      for (const p of ps) {
+        p.vy += p.g; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.rot += p.vr;
+        x.save(); x.translate(p.x, p.y); x.rotate(p.rot); x.fillStyle = p.c;
+        if (p.corazon) {
+          const s = p.r / 10; x.scale(s, s); x.beginPath();
+          x.moveTo(0, 3); x.bezierCurveTo(-10, -5, -4, -12, 0, -6); x.bezierCurveTo(4, -12, 10, -5, 0, 3); x.fill();
+        } else x.fillRect(-p.r / 2, -p.r / 4, p.r, p.r / 2);
+        x.restore();
+      }
+      if (t - t0 < 3200) requestAnimationFrame(paso); else x.clearRect(0, 0, W, H);
+    })(t0);
+  }
+
+  // ---------- Arranque ----------
+  if (REVISION) {
+    const b = document.createElement("div");
+    b.className = "modo-revision";
+    b.textContent = params.get("todo") === "1" ? "Modo revisión · los 24 días seguidos (Jerson no ve esta vista)" : params.get("fecha") ? `Modo revisión · simulando ${params.get("fecha")}` : "Modo revisión · todas las puertitas abiertas";
+    document.body.appendChild(b);
+  }
+  pintarCuenta();
+  if (REVISION && params.get("todo") === "1") {
+    document.body.classList.add("revision-todo");
+    rejilla.outerHTML = '<section id="todos"></section>';
+    document.querySelector(".leyenda").remove();
+    const cont = document.getElementById("todos");
+    for (let dia = 1; dia <= 24; dia++) {
+      const c = contenidoTarjeta(dia);
+      const art = document.createElement("article");
+      art.className = c.clase; art.id = "dia-" + dia;
+      art.innerHTML = c.html.replace(/ id="t-titulo"/g, "");
+      cont.appendChild(art);
+    }
+    return;
+  }
+  pintarPuertas();
+  // Si la página queda abierta y cambia el día, se actualiza sola
+  setInterval(() => {
+    const antes = F.diaAbierto; F = estadoFecha();
+    if (F.diaAbierto !== antes) { pintarCuenta(); rejilla.querySelectorAll(".puerta").forEach(actualizarPuerta); }
+  }, 60000);
+})();
+</script>
+</body>
+</html>
